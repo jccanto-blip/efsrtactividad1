@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACTIVIDAD 01 - Proyecto Productivo CATI 2026-I</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f7fa;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #1a5276 0%, #2980b9 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 { font-size: 1.8em; margin-bottom: 10px; }
+        .header .subtitle { font-size: 1.1em; opacity: 0.9; }
+        .badge {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .content { padding: 30px; }
+        .section {
+            margin-bottom: 30px;
+            border-left: 4px solid #2980b9;
+            padding-left: 20px;
+        }
+        .section h2 {
+            color: #1a5276;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+        .section h3 {
+            color: #2980b9;
+            font-size: 1.1em;
+            margin: 15px 0 10px 0;
+        }
+        .info-box {
+            background: #ebf5fb;
+            border: 1px solid #aed6f1;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        .warning-box {
+            background: #fdf2e9;
+            border: 1px solid #f5b041;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        .success-box {
+            background: #e8f8f5;
+            border: 1px solid #1abc9c;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.95em;
+        }
+        th {
+            background: #1a5276;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        tr:nth-child(even) { background: #f8f9fa; }
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+        .checklist li {
+            padding: 8px 0 8px 35px;
+            position: relative;
+        }
+        .checklist li:before {
+            content: "☐";
+            position: absolute;
+            left: 0;
+            font-size: 1.3em;
+            color: #2980b9;
+        }
+        .step {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            border: 1px solid #e0e0e0;
+        }
+        .step-number {
+            display: inline-block;
+            background: #2980b9;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .format-box {
+            background: #fff;
+            border: 2px dashed #bdc3c7;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        .signature-line {
+            border-top: 1px solid #333;
+            width: 250px;
+            margin-top: 40px;
+            padding-top: 5px;
+            text-align: center;
+            display: inline-block;
+        }
+        .footer {
+            background: #1a5276;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+        .highlight { background: #fff3cd; padding: 2px 6px; border-radius: 3px; }
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 600px) {
+            .two-col { grid-template-columns: 1fr; }
+        }
+        .role-card {
+            background: #f0f7ff;
+            border: 1px solid #bbdefb;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        .role-card h4 { color: #1565c0; margin-bottom: 8px; }
+        .tag {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            margin: 2px;
+        }
+        .tag.green { background: #27ae60; }
+        .tag.red { background: #e74c3c; }
+        .tag.orange { background: #f39c12; }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="badge">ACTIVIDAD N° 01</div>
+            <h1>Presentación del Proyecto, Inducción de Seguridad y Asignación de Responsabilidades</h1>
+            <div class="subtitle">
+                Proyecto Productivo: Implementación del CATI<br>
+                CETPRO "CORCOVADO" | Semestre 2026-I | Programa: Soporte Técnico y Operaciones de Centros de Cómputo
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- DATOS GENERALES -->
+            <div class="section">
+                <h2>📋 DATOS DE IDENTIFICACIÓN</h2>
+                <table>
+                    <tr><th colspan="2">Ficha Técnica de la Actividad</th></tr>
+                    <tr><td><strong>Código de Actividad</strong></td><td>ACT-01-CATI-2026I</td></tr>
+                    <tr><td><strong>Fecha de Ejecución</strong></td><td>05 de junio de 2026</td></tr>
+                    <tr><td><strong>Duración</strong></td><td>6 horas pedagógicas (8:00 - 12:30 pm)</td></tr>
+                    <tr><td><strong>Lugar</strong></td><td>Laboratorio de Cómputo / Aula de Soporte Técnico - CETPRO Corcovado</td></tr>
+                    <tr><td><strong>Responsable</strong></td><td>Prof. Juan Carlos Ccanto Camacho</td></tr>
+                    <tr><td><strong>Participantes</strong></td><td>Estudiantes del programa de Soporte Técnico y Operaciones de Centros de Cómputo</td></tr>
+                    <tr><td><strong>Producto/Evidencia</strong></td><td>Acta de Organización y Distribución de Funciones</td></tr>
+                    <tr><td><strong>Unidad de Competencia</strong></td><td>UC2: Ejecutar acciones de monitoreo y otras acciones operativas programadas</td></tr>
+                </table>
+            </div>
+
+            <!-- MARCO TEÓRICO -->
+            <div class="section">
+                <h2>📚 MARCO TEÓRICO Y CONCEPTUAL</h2>
+
+                <h3>1. Fundamentos del Proyecto Productivo</h3>
+                <div class="info-box">
+                    <p><strong>Experiencias Formativas en Situaciones Reales de Trabajo (EFSRT):</strong> Son estrategias pedagógicas que permiten al estudiante aplicar conocimientos, habilidades y actitudes en contextos laborales reales o simulados, desarrollando competencias técnicas y transversales para la empleabilidad.</p>
+                </div>
+
+                <p>El <strong>Centro de Atención Tecnológica Institucional (CATI)</strong> es una unidad organizativa encargada de gestionar todos los servicios de soporte técnico, mantenimiento y monitoreo de los recursos tecnológicos de una institución. Su implementación sigue las mejores prácticas de ITIL v4 (Information Technology Infrastructure Library) y el estándar ISO/IEC 20000 para la gestión de servicios de TI.</p>
+
+                <h3>2. Conceptos Clave</h3>
+                <table>
+                    <tr><th>Concepto</th><th>Definición</th><th>Aplicación en el Proyecto</th></tr>
+                    <tr>
+                        <td><strong>Mesa de Ayuda (Help Desk)</strong></td>
+                        <td>Punto único de contacto entre usuarios y el servicio de soporte técnico para reportar incidencias, solicitar servicios y obtener asistencia.</td>
+                        <td>Canal institucional para que usuarios del CETPRO reporten problemas tecnológicos.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gestión de Incidentes</strong></td>
+                        <td>Proceso para restaurar el servicio normal lo antes posible y minimizar el impacto en las operaciones del negocio.</td>
+                        <td>Registro, clasificación, diagnóstico, atención y cierre de fallas tecnológicas.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Activos Tecnológicos</strong></td>
+                        <td>Recursos informáticos (hardware, software, redes) que requieren inventario, control y mantenimiento.</td>
+                        <td>Equipos de cómputo, impresoras, routers, sistemas operativos del CETPRO.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mantenimiento Preventivo</strong></td>
+                        <td>Acciones planificadas para evitar fallas y prolongar la vida útil de los equipos.</td>
+                        <td>Limpieza física, optimización de sistemas, actualización de software.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Indicadores de Gestión (KPIs)</strong></td>
+                        <td>Métricas cuantificables para evaluar el desempeño y la eficacia de los servicios.</td>
+                        <td>Tiempo de respuesta, % de incidencias resueltas, satisfacción del usuario.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Documentación Técnica</strong></td>
+                        <td>Registro escrito de procedimientos, configuraciones, incidencias y soluciones aplicadas.</td>
+                        <td>Manuales, procedimientos, bitácoras, informes técnicos.</td>
+                    </tr>
+                </table>
+
+                <h3>3. Marco Normativo y de Seguridad</h3>
+                <div class="warning-box">
+                    <strong>⚠️ Normativa Aplicable:</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>Ley N° 29783 - Ley de Seguridad y Salud en el Trabajo:</strong> Obligaciones del empleador y trabajadores en la prevención de riesgos laborales.</li>
+                        <li><strong>DS N° 005-2012-TR:</strong> Reglamento de la Ley de Seguridad y Salud en el Trabajo.</li>
+                        <li><strong>ISO 27001:</strong> Gestión de seguridad de la información - Control de acceso físico y lógico.</li>
+                        <li><strong>ITIL v4:</strong> Buenas prácticas para la gestión de servicios de TI.</li>
+                        <li><strong>Reglamento Interno del CETPRO Corcovado:</strong> Normas de comportamiento, uso de instalaciones y equipos.</li>
+                    </ul>
+                </div>
+
+                <h3>4. Riesgos en Ambientes Tecnológicos</h3>
+                <div class="two-col">
+                    <div>
+                        <h4 style="color: #e74c3c;">🔴 Riesgos Eléctricos</h4>
+                        <ul style="margin-left: 20px;">
+                            <li>Descargas eléctricas por contacto con componentes energizados</li>
+                            <li>Cortocircuitos por manipulación incorrecta</li>
+                            <li>Incendios por sobrecarga de equipos</li>
+                            <li>Electrocución por fuentes de poder defectuosas</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="color: #f39c12;">🟠 Riesgos Físicos</h4>
+                        <ul style="margin-left: 20px;">
+                            <li>Cortes por bordes afilados de gabinetes</li>
+                            <li>Lesiones por levantamiento incorrecto de equipos</li>
+                            <li>Caídas de objetos (monitores, CPUs)</li>
+                            <li>Posturas inadecuadas (síndrome del túnel carpiano)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="two-col" style="margin-top: 15px;">
+                    <div>
+                        <h4 style="color: #27ae60;">🟢 Riesgos Químicos</h4>
+                        <ul style="margin-left: 20px;">
+                            <li>Inhalación de vapores de alcohol isopropílico</li>
+                            <li>Contacto con solventes de limpieza</li>
+                            <li>Polvo acumulado en componentes internos</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="color: #9b59b6;">🟣 Riesgos de Seguridad Informática</h4>
+                        <ul style="margin-left: 20px;">
+                            <li>Pérdida de datos por manipulación incorrecta</li>
+                            <li>Violación de privacidad de información institucional</li>
+                            <li>Instalación de software no autorizado</li>
+                            <li>Acceso no autorizado a sistemas</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DESARROLLO PRÁCTICO -->
+            <div class="section">
+                <h2>🛠️ DESARROLLO PRÁCTICO DE LA ACTIVIDAD</h2>
+                <p style="margin-bottom: 20px;">La actividad se desarrolla en <strong>4 fases prácticas</strong> distribuidas en las 6 horas pedagógicas del día:</p>
+
+                <!-- FASE 1 -->
+                <div class="step">
+                    <h3><span class="step-number">1</span> FASE DE APERTURA Y PRESENTACIÓN (1 hora - 8:00 a 9:00)</h3>
+
+                    <div class="info-box">
+                        <strong>Objetivo:</strong> Contextualizar a los estudiantes sobre el proyecto, sus alcances, metas y la importancia del CATI para la institución.
+                    </div>
+
+                    <h4>Acciones Prácticas:</h4>
+                    <ul class="checklist">
+                        <li>Recepción de estudiantes y verificación de asistencia (Formato F-01)</li>
+                        <li>Presentación de diapositivas del proyecto (máximo 20 minutos)</li>
+                        <li>Explicación de la estructura del proyecto, cronograma y productos esperados</li>
+                        <li>Presentación de casos de éxito de CATIs en otras instituciones educativas</li>
+                        <li>Visualización de video institucional o testimonial (si disponible)</li>
+                        <li>Ronda de preguntas y aclaración de dudas</li>
+                    </ul>
+
+                    <div class="format-box">
+                        <h4>📄 FORMATO F-01: REGISTRO DE ASISTENCIA</h4>
+                        <table>
+                            <tr>
+                                <th>N°</th>
+                                <th>APELLIDOS Y NOMBRES</th>
+                                <th>DNI</th>
+                                <th>FIRMA</th>
+                                <th>HORA INGRESO</th>
+                                <th>HORA SALIDA</th>
+                            </tr>
+                            <tr><td>1</td><td></td><td></td><td></td><td></td><td></td></tr>
+                            <tr><td>2</td><td></td><td></td><td></td><td></td><td></td></tr>
+                            <tr><td>3</td><td></td><td></td><td></td><td></td><td></td></tr>
+                            <tr><td>4</td><td></td><td></td><td></td><td></td><td></td></tr>
+                            <tr><td>5</td><td></td><td></td><td></td><td></td><td></td></tr>
+                            <tr><td colspan="6" style="text-align: center; color: #7f8c8d;">[Continuar según número de estudiantes]</td></tr>
+                        </table>
+                        <p><strong>Fecha:</strong> 05/06/2026 &nbsp;&nbsp; <strong>Actividad:</strong> ACT-01 &nbsp;&nbsp; <strong>Responsable:</strong> _______________________</p>
+                    </div>
+                </div>
+
+                <!-- FASE 2 -->
+                <div class="step">
+                    <h3><span class="step-number">2</span> FASE DE INDUCCIÓN EN SEGURIDAD Y SALUD (2 horas - 9:00 a 11:00)</h3>
+
+                    <div class="warning-box">
+                        <strong>⚠️ OBLIGATORIO:</strong> Todo estudiante debe firmar el "Compromiso de Seguridad" antes de manipular cualquier equipo. Sin firma, no podrá participar en actividades prácticas.
+                    </div>
+
+                    <h4>2.1 Inducción en Seguridad Eléctrica (45 min)</h4>
+                    <ul class="checklist">
+                        <li>Identificación de riesgos eléctricos en el laboratorio (tomas, UPS, fuentes de poder)</li>
+                        <li>Demostración práctica: Cómo verificar si un equipo está desenergizado</li>
+                        <li>Uso correcto del multímetro para medir voltaje (práctica guiada)</li>
+                        <li>Procedimiento de desconexión segura: 1) Guardar trabajo, 2) Apagar sistema, 3) Desconectar de red, 4) Esperar 30 segundos, 5) Desconectar periféricos</li>
+                        <li>Identificación de cables y conectores: diferenciar alimentación de datos</li>
+                        <li>Uso de pulsera antiestática: demostración y práctica de colocación</li>
+                    </ul>
+
+                    <h4>2.2 Inducción en Seguridad Física y Ergonómica (30 min)</h4>
+                    <ul class="checklist">
+                        <li>Levantamiento seguro de equipos: técnica de la espalda recta y piernas</li>
+                        <li>Postura correcta frente al computador: distancia, ángulo de pantalla, posición de muñecas</li>
+                        <li>Ejercicios de pausa activa (práctica grupal de 5 minutos)</li>
+                        <li>Uso de EPP básico: guantes, lentes de seguridad, mascarilla (demostración)</li>
+                        <li>Señalización de áreas de trabajo y zonas de precaución</li>
+                    </ul>
+
+                    <h4>2.3 Inducción en Seguridad Informática (30 min)</h4>
+                    <ul class="checklist">
+                        <li>Política de contraseñas: creación de contraseñas seguras (práctica)</li>
+                        <li>Manejo de información sensible: confidencialidad de datos institucionales</li>
+                        <li>Procedimiento de respaldo: demostración de copia a USB/disco externo</li>
+                        <li>Identificación de software malicioso: ejemplos visuales de phishing</li>
+                        <li>Uso ético de recursos tecnológicos: reglas de uso aceptable</li>
+                        <li>Protocolo ante pérdida o daño de información: quién notificar y cómo</li>
+                    </ul>
+
+                    <h4>2.4 Prueba de Conocimientos (15 min)</h4>
+                    <div class="success-box">
+                        <strong>✅ Evaluación Rápida:</strong> Cuestionario de 10 preguntas tipo test sobre seguridad. Se requiere 8/10 para aprobación. Los que no aprueben repasan y vuelven a intentar.
+                    </div>
+
+                    <div class="format-box">
+                        <h4>📄 FORMATO F-02: COMPROMISO DE SEGURIDAD Y SALUD EN EL TRABAJO</h4>
+                        <p style="text-align: center; font-weight: bold; margin: 15px 0;">CENTRO DE EDUCACIÓN TÉCNICA PRODUCTIVA "CORCOVADO"</p>
+                        <p style="text-align: center; font-weight: bold;">COMPROMISO DE SEGURIDAD Y SALUD EN EL TRABAJO</p>
+                        <p style="text-align: center; font-size: 0.9em; color: #666;">Proyecto Productivo: Implementación del CATI 2026-I</p>
+
+                        <p style="margin: 15px 0;"><strong>Yo,</strong> _________________________________________, identificado(a) con DNI N° __________________, estudiante del programa de <strong>Soporte Técnico y Operaciones de Centros de Cómputo</strong>, del semestre 2026-I, declaro que:</p>
+
+                        <ol style="margin-left: 20px; line-height: 2;">
+                            <li>He recibido la inducción en seguridad y salud en el trabajo correspondiente al proyecto productivo.</li>
+                            <li>Conozco los riesgos eléctricos, físicos, químicos y de seguridad informática asociados a las actividades del proyecto.</li>
+                            <li>Me comprometo a utilizar el Equipo de Protección Personal (EPP) cuando sea requerido.</li>
+                            <li>Seguiré los procedimientos de seguridad establecidos para el manejo de equipos informáticos.</li>
+                            <li>Reportaré inmediatamente cualquier incidente de seguridad al docente responsable.</li>
+                            <li>No manipularé equipos energizados ni realizaré conexiones eléctricas sin supervisión.</li>
+                            <li>Respetaré la confidencialidad de la información institucional y de los usuarios.</li>
+                            <li>Mantendré orden y limpieza en los ambientes de trabajo asignados.</li>
+                        </ol>
+
+                        <p style="margin: 20px 0;">Entiendo que el incumplimiento de estas normas puede derivar en sanciones disciplinarias y/o retiro del proyecto productivo.</p>
+
+                        <div style="margin-top: 40px; text-align: center;">
+                            <div class="signature-line">Firma del Estudiante</div>
+                            <div class="signature-line" style="margin-left: 30px;">DNI</div>
+                        </div>
+                        <div style="margin-top: 30px; text-align: center;">
+                            <div class="signature-line">Firma del Docente Responsable</div>
+                            <div class="signature-line" style="margin-left: 30px;">Fecha: 05/06/2026</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FASE 3 -->
+                <div class="step">
+                    <h3><span class="step-number">3</span> FASE DE ASIGNACIÓN DE RESPONSABILIDADES (1.5 horas - 11:00 a 12:30)</h3>
+
+                    <div class="info-box">
+                        <strong>Objetivo:</strong> Organizar al equipo de trabajo en roles funcionales claros, estableciendo responsabilidades, líneas de comunicación y mecanismos de coordinación para la ejecución del proyecto.
+                    </div>
+
+                    <h4>3.1 Dinámica de Conformación de Equipos (30 min)</h4>
+                    <p><strong>Actividad práctica: "Rompecabezas de Roles"</strong></p>
+                    <ul class="checklist">
+                        <li>El docente distribuye tarjetas con descripciones de roles (una por estudiante)</li>
+                        <li>Los estudiantes deben encontrar a sus compañeros de área según el color de la tarjeta</li>
+                        <li>Formación de 4 grupos de trabajo (Líneas de Trabajo del proyecto)</li>
+                        <li>Cada grupo elige un coordinador interno por votación</li>
+                        <li>Socialización de expectativas y fortalezas de cada miembro</li>
+                    </ul>
+
+                    <h4>3.2 Definición de Roles y Responsabilidades (30 min)</h4>
+
+                    <div class="role-card">
+                        <h4>👤 COORDINADOR GENERAL DEL PROYECTO</h4>
+                        <span class="tag">1 estudiante</span>
+                        <p><strong>Responsabilidades:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>Coordinar reuniones semanales de avance</li>
+                            <li>Elaborar informes de seguimiento para el docente</li>
+                            <li>Mediar conflictos entre áreas</li>
+                            <li>Velar por el cumplimiento del cronograma</li>
+                            <li>Representar al equipo ante la dirección del CETPRO</li>
+                        </ul>
+                    </div>
+
+                    <div class="role-card">
+                        <h4>📊 LÍNEA 1: GESTIÓN DE ACTIVOS TECNOLÓGICOS</h4>
+                        <span class="tag green">3-4 estudiantes</span>
+                        <p><strong>Responsabilidades:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>Levantar inventario físico de todos los equipos</li>
+                            <li>Crear base de datos de activos con etiquetas QR</li>
+                            <li>Clasificar equipos por tipo, estado y ubicación</li>
+                            <li>Actualizar inventario semanalmente</li>
+                            <li>Generar reportes de estado de equipos</li>
+                        </ul>
+                    </div>
+
+                    <div class="role-card">
+                        <h4>🎫 LÍNEA 2: MESA DE AYUDA Y GESTIÓN DE INCIDENCIAS</h4>
+                        <span class="tag red">3-4 estudiantes</span>
+                        <p><strong>Responsabilidades:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>Recibir y registrar tickets de incidencias</li>
+                            <li>Clasificar y priorizar incidencias</li>
+                            <li>Asignar tickets al área técnica correspondiente</li>
+                            <li>Realizar seguimiento hasta el cierre</li>
+                            <li>Atender primera línea de soporte (nivel 1)</li>
+                            <li>Elaborar estadísticas de incidencias</li>
+                        </ul>
+                    </div>
+
+                    <div class="role-card">
+                        <h4>🔧 LÍNEA 3: MANTENIMIENTO Y MONITOREO</h4>
+                        <span class="tag orange">3-4 estudiantes</span>
+                        <p><strong>Responsabilidades:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>Ejecutar mantenimiento preventivo programado</li>
+                            <li>Realizar limpieza física de equipos</li>
+                            <li>Optimizar sistemas operativos</li>
+                            <li>Actualizar software y antivirus</li>
+                            <li>Monitorear rendimiento de equipos y red</li>
+                            <li>Verificar conectividad y recursos de red</li>
+                        </ul>
+                    </div>
+
+                    <div class="role-card">
+                        <h4>📑 LÍNEA 4: DOCUMENTACIÓN Y MEJORA CONTINUA</h4>
+                        <span class="tag">3-4 estudiantes</span>
+                        <p><strong>Responsabilidades:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>Elaborar procedimientos estandarizados</li>
+                            <li>Crear manuales operativos y guías técnicas</li>
+                            <li>Diseñar indicadores de gestión (KPIs)</li>
+                            <li>Consolidar estadísticas y generar reportes</li>
+                            <li>Gestionar repositorio digital de documentación</li>
+                            <li>Elaborar informe técnico final</li>
+                        </ul>
+                    </div>
+
+                    <h4>3.3 Elaboración del Acta de Organización (30 min)</h4>
+                    <p>En esta fase práctica, cada grupo:</p>
+                    <ul class="checklist">
+                        <li>Define su nombre de equipo y eslogan</li>
+                        <li>Establece horarios de reunión interna</li>
+                        <li>Define canales de comunicación (WhatsApp, correo, etc.)</li>
+                        <li>Asigna responsabilidades internas</li>
+                        <li>Establece compromisos de entrega</li>
+                        <li>Completa el Formato F-03: Acta de Organización</li>
+                    </ul>
+
+                    <div class="format-box">
+                        <h4>📄 FORMATO F-03: ACTA DE ORGANIZACIÓN Y DISTRIBUCIÓN DE FUNCIONES</h4>
+                        <p style="text-align: center; font-weight: bold; margin: 15px 0;">CENTRO DE EDUCACIÓN TÉCNICA PRODUCTIVA "CORCOVADO"</p>
+                        <p style="text-align: center; font-weight: bold; font-size: 1.2em;">ACTA DE ORGANIZACIÓN Y DISTRIBUCIÓN DE FUNCIONES</p>
+                        <p style="text-align: center; font-size: 0.9em; color: #666;">Proyecto Productivo: Implementación del CATI 2026-I</p>
+                        <p style="text-align: center; font-size: 0.9em; color: #666;">Actividad N° 01 - Fecha: 05 de junio de 2026</p>
+
+                        <table>
+                            <tr><th colspan="4" style="background: #1a5276; color: white;">I. DATOS GENERALES DEL PROYECTO</th></tr>
+                            <tr><td><strong>CETPRO:</strong></td><td>"CORCOVADO"</td><td><strong>DRE:</strong></td><td>LIMA</td></tr>
+                            <tr><td><strong>UGEL:</strong></td><td>03</td><td><strong>Programa:</strong></td><td>Soporte Técnico y Operaciones de Centros de Cómputo</td></tr>
+                            <tr><td><strong>Semestre:</strong></td><td>2026-I</td><td><strong>Docente:</strong></td><td>Prof. Juan Carlos Ccanto Camacho</td></tr>
+                            <tr><td><strong>Directora:</strong></td><td>Lic. María del Carmen Galván Piñas</td><td><strong>Horas:</strong></td><td>192 hrs.</td></tr>
+                        </table>
+
+                        <table style="margin-top: 15px;">
+                            <tr><th colspan="5" style="background: #1a5276; color: white;">II. EQUIPO DE TRABAJO Y DISTRIBUCIÓN DE FUNCIONES</th></tr>
+                            <tr>
+                                <th>N°</th>
+                                <th>APELLIDOS Y NOMBRES</th>
+                                <th>DNI</th>
+                                <th>ROL / FUNCIÓN</th>
+                                <th>LÍNEA DE TRABAJO</th>
+                            </tr>
+                            <tr><td>1</td><td></td><td></td><td>Coordinador General</td><td>Coordinación</td></tr>
+                            <tr><td>2</td><td></td><td></td><td></td><td>Línea 1: Activos</td></tr>
+                            <tr><td>3</td><td></td><td></td><td></td><td>Línea 1: Activos</td></tr>
+                            <tr><td>4</td><td></td><td></td><td></td><td>Línea 1: Activos</td></tr>
+                            <tr><td>5</td><td></td><td></td><td></td><td>Línea 2: Mesa de Ayuda</td></tr>
+                            <tr><td>6</td><td></td><td></td><td></td><td>Línea 2: Mesa de Ayuda</td></tr>
+                            <tr><td>7</td><td></td><td></td><td></td><td>Línea 2: Mesa de Ayuda</td></tr>
+                            <tr><td>8</td><td></td><td></td><td></td><td>Línea 3: Mantenimiento</td></tr>
+                            <tr><td>9</td><td></td><td></td><td></td><td>Línea 3: Mantenimiento</td></tr>
+                            <tr><td>10</td><td></td><td></td><td></td><td>Línea 3: Mantenimiento</td></tr>
+                            <tr><td>11</td><td></td><td></td><td></td><td>Línea 4: Documentación</td></tr>
+                            <tr><td>12</td><td></td><td></td><td></td><td>Línea 4: Documentación</td></tr>
+                            <tr><td>13</td><td></td><td></td><td></td><td>Línea 4: Documentación</td></tr>
+                            <tr><td colspan="5" style="text-align: center; color: #7f8c8d;">[Ajustar según número real de estudiantes]</td></tr>
+                        </table>
+
+                        <table style="margin-top: 15px;">
+                            <tr><th colspan="2" style="background: #1a5276; color: white;">III. COMPROMISOS DEL EQUIPO</th></tr>
+                            <tr><td><strong>1. Asistencia:</strong></td><td>Asistir puntualmente a todas las sesiones del proyecto (tolerancia máxima: 15 minutos)</td></tr>
+                            <tr><td><strong>2. Participación:</strong></td><td>Contribuir activamente en las tareas asignadas a su línea de trabajo</td></tr>
+                            <tr><td><strong>3. Comunicación:</strong></td><td>Mantener comunicación constante con el coordinador y el docente responsable</td></tr>
+                            <tr><td><strong>4. Documentación:</strong></td><td>Registrar toda actividad en los formatos establecidos</td></tr>
+                            <tr><td><strong>5. Calidad:</strong></td><td>Entregar productos con nivel de calidad profesional</td></tr>
+                            <tr><td><strong>6. Seguridad:</strong></td><td>Cumplir con las normas de seguridad establecidas en la inducción</td></tr>
+                            <tr><td><strong>7. Colaboración:</strong></td><td>Apoyar a otras líneas de trabajo cuando sea requerido</td></tr>
+                            <tr><td><strong>8. Ética:</strong></td><td>Respetar la confidencialidad de la información institucional</td></tr>
+                        </table>
+
+                        <table style="margin-top: 15px;">
+                            <tr><th colspan="2" style="background: #1a5276; color: white;">IV. CANALES DE COMUNICACIÓN</th></tr>
+                            <tr><td><strong>Grupo WhatsApp:</strong></td><td>_________________________________________________</td></tr>
+                            <tr><td><strong>Correo institucional:</strong></td><td>_________________________________________________</td></tr>
+                            <tr><td><strong>Reuniones semanales:</strong></td><td>Día: _________ Hora: _________ Lugar: _________________</td></tr>
+                            <tr><td><strong>Reuniones de línea:</strong></td><td>Día: _________ Hora: _________ Lugar: _________________</td></tr>
+                        </table>
+
+                        <table style="margin-top: 15px;">
+                            <tr><th colspan="2" style="background: #1a5276; color: white;">V. FIRMAS DE CONFORMIDAD</th></tr>
+                            <tr>
+                                <td style="text-align: center; padding: 40px 20px;">
+                                    <div style="border-top: 1px solid #333; width: 200px; margin: 0 auto; padding-top: 5px;">
+                                        <strong>Coordinador General</strong><br>
+                                        Nombre: _______________________<br>
+                                        DNI: __________________________
+                                    </div>
+                                </td>
+                                <td style="text-align: center; padding: 40px 20px;">
+                                    <div style="border-top: 1px solid #333; width: 200px; margin: 0 auto; padding-top: 5px;">
+                                        <strong>Docente Responsable</strong><br>
+                                        Prof. Juan Carlos Ccanto Camacho<br>
+                                        DNI: __________________________
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <p style="margin-top: 20px; font-size: 0.85em; color: #666;">
+                            <strong>Nota:</strong> Todos los estudiantes deben firmar en la lista de asistencia adjunta. Esta acta es el documento base para la organización del proyecto y debe estar disponible durante toda la ejecución.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FASE 4 -->
+                <div class="step">
+                    <h3><span class="step-number">4</span> FASE DE CIERRE Y PLANIFICACIÓN INICIAL (30 min - 12:00 a 12:30)</h3>
+
+                    <h4>4.1 Revisión de Productos de la Actividad</h4>
+                    <ul class="checklist">
+                        <li>Verificación de firmas en Formato F-01 (Asistencia)</li>
+                        <li>Verificación de firmas en Formato F-02 (Compromiso de Seguridad)</li>
+                        <li>Revisión de completitud del Formato F-03 (Acta de Organización)</li>
+                        <li>Validación de asignación de roles por el docente</li>
+                    </ul>
+
+                    <h4>4.2 Preparación para la Actividad 02</h4>
+                    <div class="info-box">
+                        <strong>📅 Próxima Actividad (08/06/2026):</strong> Reconocimiento de ambientes y recursos tecnológicos del CETPRO
+                    </div>
+                    <ul class="checklist">
+                        <li>Entrega de guía de reconocimiento de ambientes</li>
+                        <li>Asignación de áreas a inspeccionar por cada línea de trabajo</li>
+                        <li>Entrega de formatos de inventario preliminar</li>
+                        <li>Confirmación de horario y lugar de la próxima sesión</li>
+                    </ul>
+
+                    <h4>4.3 Retroalimentación y Cierre</h4>
+                    <ul class="checklist">
+                        <li>Ronda de retroalimentación: ¿Qué aprendimos hoy? ¿Qué dudas quedan?</li>
+                        <li>Registro de observaciones en bitácora del docente</li>
+                        <li>Foto grupal del equipo organizado (evidencia fotográfica)</li>
+                        <li>Despedida y confirmación de puntualidad para la siguiente sesión</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- RECURSOS Y MATERIALES -->
+            <div class="section">
+                <h2>📦 RECURSOS Y MATERIALES UTILIZADOS</h2>
+                <table>
+                    <tr><th>Recurso</th><th>Cantidad</th><th>Uso en la Actividad</th></tr>
+                    <tr><td>Proyector multimedia</td><td>1</td><td>Presentación del proyecto</td></tr>
+                    <tr><td>Computadoras del laboratorio</td><td>1 por estudiante</td><td>Práctica de seguridad informática</td></tr>
+                    <tr><td>Multímetros digitales</td><td>5</td><td>Demostración de seguridad eléctrica</td></tr>
+                    <tr><td>Pulseras antiestáticas</td><td>10</td><td>Práctica de uso de EPP</td></tr>
+                    <tr><td>Guantes de trabajo</td><td>15 pares</td><td>Demostración de EPP</td></tr>
+                    <tr><td>Lentes de seguridad</td><td>15</td><td>Demostración de EPP</td></tr>
+                    <tr><td>Mascarillas descartables</td><td>1 caja</td><td>Demostración de EPP</td></tr>
+                    <tr><td>Formatos impresos F-01, F-02, F-03</td><td>1 juego por estudiante</td><td>Registro y documentación</td></tr>
+                    <tr><td>Plumones y papeles para dinámica</td><td>Varios</td><td>Actividad de conformación de equipos</td></tr>
+                    <tr><td>Cámara fotográfica / celular</td><td>1</td><td>Evidencia fotográfica</td></tr>
+                    <tr><td>Reloj o cronómetro</td><td>1</td><td>Control de tiempos</td></tr>
+                </table>
+            </div>
+
+            <!-- INDICADORES DE LOGRO -->
+            <div class="section">
+                <h2>✅ INDICADORES DE LOGRO DE LA ACTIVIDAD</h2>
+                <table>
+                    <tr><th>Indicador</th><th>META</th><th>MEDICIÓN</th></tr>
+                    <tr><td>% de asistencia de estudiantes</td><td>100%</td><td>Formato F-01</td></tr>
+                    <tr><td>% de estudiantes que firman compromiso de seguridad</td><td>100%</td><td>Formato F-02</td></tr>
+                    <tr><td>% de aprobación en evaluación de seguridad</td><td>≥ 80%</td><td>Cuestionario</td></tr>
+                    <tr><td>Roles asignados y documentados</td><td>100% de estudiantes</td><td>Formato F-03</td></tr>
+                    <tr><td>Acta de organización completada y firmada</td><td>1 documento</td><td>Formato F-03</td></tr>
+                    <tr><td>Evidencia fotográfica del equipo organizado</td><td>1 foto grupal</td><td>Archivo digital</td></tr>
+                </table>
+            </div>
+
+            <!-- EVIDENCIAS -->
+            <div class="section">
+                <h2>📁 EVIDENCIAS A GENERAR</h2>
+                <div class="success-box">
+                    <strong>Productos de la Actividad 01:</strong>
+                    <ol style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>Formato F-01:</strong> Registro de asistencia firmado</li>
+                        <li><strong>Formato F-02:</strong> Compromisos de seguridad firmados por todos</li>
+                        <li><strong>Formato F-03:</strong> Acta de organización y distribución de funciones</li>
+                        <li><strong>Fotografía grupal</strong> del equipo con roles identificados</li>
+                        <li><strong>Capturas de pantalla</strong> de grupos de comunicación creados</li>
+                        <li><strong>Resultados</strong> de evaluación de seguridad</li>
+                        <li><strong>Bitácora del docente</strong> con observaciones de la sesión</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- ANEXOS -->
+            <div class="section">
+                <h2>📎 ANEXOS ADICIONALES</h2>
+
+                <h3>Anexo A: Cuestionario de Evaluación de Seguridad (15 min)</h3>
+                <div class="format-box">
+                    <p style="text-align: center; font-weight: bold;">EVALUACIÓN DE INDUCCIÓN EN SEGURIDAD</p>
+                    <p><strong>Nombre:</strong> ______________________ <strong>DNI:</strong> ____________ <strong>Fecha:</strong> 05/06/2026</p>
+                    <p><strong>Instrucciones:</strong> Marque con una X la respuesta correcta. Se requiere 8/10 para aprobar.</p>
+
+                    <p style="margin-top: 15px;"><strong>1. Antes de manipular el interior de un computador, ¿qué debe hacer primero?</strong></p>
+                    <p>a) Abrir el gabinete inmediatamente</p>
+                    <p>b) Desconectar el cable de alimentación y esperar 30 segundos</p>
+                    <p>c) Apagar el monitor solamente</p>
+                    <p>d) Reiniciar el sistema</p>
+
+                    <p style="margin-top: 10px;"><strong>2. ¿Para qué sirve la pulsera antiestática?</strong></p>
+                    <p>a) Para evitar cortes</p>
+                    <p>b) Para descargar electricidad estática y proteger componentes</p>
+                    <p>c) Para identificar al técnico</p>
+                    <p>d) Para limpiar componentes</p>
+
+                    <p style="margin-top: 10px;"><strong>3. ¿Cuál es la postura correcta frente al computador?</strong></p>
+                    <p>a) Pantalla a 30 cm, muñecas dobladas</p>
+                    <p>b) Pantalla a 50-70 cm, muñecas rectas, espalda apoyada</p>
+                    <p>c) Pantalla a 1 metro, inclinado hacia adelante</p>
+                    <p>d) Acostado usando laptop</p>
+
+                    <p style="margin-top: 10px;"><strong>4. ¿Qué hacer si descubre información confidencial durante el mantenimiento?</strong></p>
+                    <p>a) Compartirla con compañeros</p>
+                    <p>b) Ignorarla y continuar</p>
+                    <p>c) Reportar al docente y no divulgar</p>
+                    <p>d) Tomar foto para evidencia</p>
+
+                    <p style="margin-top: 10px;"><strong>5. El alcohol isopropílico se usa para:</strong></p>
+                    <p>a) Beber durante el trabajo</p>
+                    <p>b) Limpiar componentes electrónicos sin dejar residuos</p>
+                    <p>c) Encender equipos</p>
+                    <p>d) Lubricar ventiladores</p>
+
+                    <p style="margin-top: 10px;"><strong>6. ¿Cuál es el voltaje peligroso dentro de una fuente de poder?</strong></p>
+                    <p>a) 1.5V (pilas)</p>
+                    <p>b) 5V (USB)</p>
+                    <p>c) 12V (ventiladores)</p>
+                    <p>d) 220V (capacitores pueden retener carga)</p>
+
+                    <p style="margin-top: 10px;"><strong>7. ¿Qué significa EPP?</strong></p>
+                    <p>a) Equipo de Protección Personal</p>
+                    <p>b) Equipo de Procesamiento Principal</p>
+                    <p>c) Estación de Pruebas Permanentes</p>
+                    <p>d) Evaluación de Procesos Productivos</p>
+
+                    <p style="margin-top: 10px;"><strong>8. ¿Qué hacer en caso de incendio eléctrico?</strong></p>
+                    <p>a) Usar agua para apagar</p>
+                    <p>b) Usar extintor de CO2 o polvo químico seco, nunca agua</p>
+                    <p>c) Soplar para apagar</p>
+                    <p>d) Cubrir con tela</p>
+
+                    <p style="margin-top: 10px;"><strong>9. ¿Con qué frecuencia se deben realizar pausas activas?</strong></p>
+                    <p>a) Cada 8 horas</p>
+                    <p>b) Cada 2 horas de trabajo continuo</p>
+                    <p>c) Una vez al día</p>
+                    <p>d) Nunca, hay que terminar rápido</p>
+
+                    <p style="margin-top: 10px;"><strong>10. ¿Qué información debe respaldarse antes de mantenimiento?</strong></p>
+                    <p>a) Nada, el técnico no necesita respaldar</p>
+                    <p>b) Solo los archivos del escritorio</p>
+                    <p>c) Toda la información importante del usuario, con su autorización</p>
+                    <p>d) Solo los programas instalados</p>
+
+                    <p style="margin-top: 20px;"><strong>Respuestas correctas:</strong> 1-b, 2-b, 3-b, 4-c, 5-b, 6-d, 7-a, 8-b, 9-b, 10-c</p>
+                    <p><strong>Puntuación:</strong> _____ / 10 &nbsp;&nbsp; <strong>Resultado:</strong> Aprobado ☐ &nbsp; Reprobado ☐</p>
+                    <p style="margin-top: 10px;"><strong>Observaciones:</strong> ________________________________________________________________</p>
+                    <p><strong>Firma del evaluador:</strong> ______________________ &nbsp;&nbsp; <strong>Fecha:</strong> ____________</p>
+                </div>
+
+                <h3>Anexo B: Guía Rápida de Seguridad (Tarjeta de Bolsillo)</h3>
+                <div class="format-box">
+                    <p style="text-align: center; font-weight: bold; color: #c0392b;">🛡️ REGLAS DE ORO DE SEGURIDAD - CATI CORCOVADO</p>
+                    <p style="text-align: center; font-size: 0.85em; color: #666;">Llevar siempre durante el proyecto</p>
+
+                    <div style="background: #9acae7; border: 1px solid #4189f5; border-radius: 5px; padding: 10px; margin: 10px 0;">
+                        <strong>1. DESENERGIZAR</strong><br>
+                        Siempre apagar y desconectar antes de abrir equipos
+                    </div>
+                    <div style="background: #d4edda; border: 1px solid #27ae60; border-radius: 5px; padding: 10px; margin: 10px 0;">
+                        <strong>2. ANTIESTÁTICO</strong><br>
+                        Usar pulsera antiestática o tocar metal antes de componentes
+                    </div>
+                    <div style="background: #f8d7da; border: 1px solid #e74c3c; border-radius: 5px; padding: 10px; margin: 10px 0;">
+                        <strong>3. RESPALDAR</strong><br>
+                        Siempre respaldar información antes de cualquier intervención
+                    </div>
+                    <div style="background: #d1ecf1; border: 1px solid #2980b9; border-radius: 5px; padding: 10px; margin: 10px 0;">
+                        <strong>4. DOCUMENTAR</strong><br>
+                        Registrar todo: qué, cuándo, cómo y quién
+                    </div>
+                    <div style="background: #e2e3e5; border: 1px solid #6c757d; border-radius: 5px; padding: 10px; margin: 10px 0;">
+                        <strong>5. REPORTAR</strong><br>
+                        Cualquier incidente o anomalía al docente inmediatamente
+                    </div>
+                    <div style="background: #e8daef; border: 1px solid #9b59b6; border-radius: 5px; padding: 10px; margin: 10px 0;">
+                        <strong>6. CONFIDENCIALIDAD</strong><br>
+                        No divulgar información de usuarios ni del sistema
+                    </div>
+
+                    <p style="text-align: center; margin-top: 15px; font-size: 0.85em; color: #7f8c8d;">
+                        Emergencias: Docente _____________ | Dirección: (01) 7378901<br>
+                        CETPRO CORCOVADO - JR. Moquegua 377, Lima
+                    </p>
+                </div>
+            </div>
+
+            <!-- CONCLUSIONES -->
+            <div class="section">
+                <h2>📝 CONCLUSIONES Y REFLEXIÓN</h2>
+                <div class="info-box">
+                    <p>Al finalizar la Actividad 01, los estudiantes habrán:</p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Comprendido la importancia del proyecto CATI para la institución</li>
+                        <li>Adquirido conciencia de seguridad en ambientes tecnológicos</li>
+                        <li>Conocido sus roles y responsabilidades dentro del equipo</li>
+                        <li>Establecido canales de comunicación efectivos</li>
+                        <li>Generado los documentos base para la organización del proyecto</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>Reflexión grupal:</strong> "Un CATI bien organizado no solo resuelve problemas técnicos, sino que genera confianza en los usuarios y demuestra profesionalismo. La seguridad es responsabilidad de todos, no solo del técnico."</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>CENTRO DE EDUCACIÓN TÉCNICA PRODUCTIVA "CORCOVADO"</p>
+            <p>JR. Moquegua 377 - Lima | Teléfono: (01) 7378901</p>
+            <p>"Formando Técnicos para el trabajo"</p>
+            <p style="margin-top: 10px; font-size: 0.85em;">Documento elaborado para el Proyecto Productivo CATI 2026-I | Actividad 01</p>
+        </div>
+    </div>
+</body>
+</html>
